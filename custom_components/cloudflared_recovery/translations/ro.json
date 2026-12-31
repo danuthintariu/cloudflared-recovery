@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cloudflared Recovery",
+        "description": "Monitorizează aplicația Cloudflared prin API-ul local Supervisor. Nu verifică domeniul public.",
+        "data": {
+          "slug": "Aplicația Cloudflared",
+          "interval": "Interval de verificare",
+          "retry": "Interval de încercare a pornirii",
+          "reboot_hours": "Întârziere repornire gazdă",
+          "enabled": "Recuperare automată",
+          "reboot_enabled": "Permite repornirea gazdei",
+          "notifications": "Notificări de recuperare",
+          "notify_service": "Serviciu de notificare",
+          "language": "Limba entităților și notificărilor"
+        },
+        "data_description": {
+          "slug": "Selectează aplicația Cloudflared instalată pe care vrei să o monitorizezi.",
+          "interval": "Minute între verificările stării prin Supervisor. Implicit: 10 minute.",
+          "retry": "Minute în care aplicația oprită trebuie să rămână eligibilă înaintea unei porniri; interval minim între solicitări. Implicit: 30 de minute.",
+          "reboot_hours": "Ore în care aplicația este observată oprită cu internet disponibil, înaintea unei singure reporniri a gazdei. Implicit: 24 de ore.",
+          "enabled": "Permite pornirea automată dacă aplicația Cloudflared este oprită și gazda are internet.",
+          "reboot_enabled": "Permite cel mult o solicitare de repornire per incident după intervalul configurat. Repornește întregul sistem Home Assistant.",
+          "notifications": "Trimite un raport după încheierea incidentului. Testul manual funcționează și cu opțiunea dezactivată.",
+          "notify_service": "Alege serviciul notify existent pentru rapoarte și teste manuale. Obligatoriu dacă notificările sunt activate.",
+          "language": "Folosește limba serverului sau alege explicit engleză ori română. Nu modifică identificatorii entităților sau denumirile personalizate."
+        }
+      }
+    },
+    "error": {
+      "notification_required": "Selectează un serviciu de notificare valid în opțiunile integrării.",
+      "invalid_app": "Selectează o aplicație Cloudflared instalată."
+    },
+    "abort": {
+      "cannot_connect": "Supervisor indisponibil",
+      "no_apps": "Nu s-a găsit aplicația Cloudflared",
+      "already_configured": "Deja configurată"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cloudflared Recovery",
+        "description": "Monitorizează aplicația Cloudflared prin API-ul local Supervisor. Nu verifică domeniul public.",
+        "data": {
+          "interval": "Interval de verificare",
+          "retry": "Interval de încercare a pornirii",
+          "reboot_hours": "Întârziere repornire gazdă",
+          "enabled": "Recuperare automată",
+          "reboot_enabled": "Permite repornirea gazdei",
+          "notifications": "Notificări de recuperare",
+          "notify_service": "Serviciu de notificare",
+          "language": "Limba entităților și notificărilor"
+        },
+        "data_description": {
+          "interval": "Minute între verificările stării prin Supervisor. Implicit: 10 minute.",
+          "retry": "Minute în care aplicația oprită trebuie să rămână eligibilă înaintea unei porniri; interval minim între solicitări. Implicit: 30 de minute.",
+          "reboot_hours": "Ore în care aplicația este observată oprită cu internet disponibil, înaintea unei singure reporniri a gazdei. Implicit: 24 de ore.",
+          "enabled": "Permite pornirea automată dacă aplicația Cloudflared este oprită și gazda are internet.",
+          "reboot_enabled": "Permite cel mult o solicitare de repornire per incident după intervalul configurat. Repornește întregul sistem Home Assistant.",
+          "notifications": "Trimite un raport după încheierea incidentului. Testul manual funcționează și cu opțiunea dezactivată.",
+          "notify_service": "Alege serviciul notify existent pentru rapoarte și teste manuale. Obligatoriu dacă notificările sunt activate.",
+          "language": "Folosește limba serverului sau alege explicit engleză ori română. Nu modifică identificatorii entităților sau denumirile personalizate."
+        }
+      }
+    },
+    "error": {
+      "notification_required": "Selectează un serviciu de notificare valid în opțiunile integrării.",
+      "invalid_app": "Selectează o aplicație Cloudflared instalată."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Starea aplicației Cloudflared",
+        "state": {
+          "startup": "Pornește",
+          "started": "Pornită",
+          "unknown": "Necunoscută",
+          "error": "Eroare",
+          "stopping": "Se oprește",
+          "stopped": "Oprită"
+        }
+      },
+      "last_check": {
+        "name": "Ultima verificare"
+      },
+      "next_check": {
+        "name": "Următoarea verificare estimată"
+      },
+      "recovery_status": {
+        "name": "Stare recuperare",
+        "state": {
+          "healthy": "Aplicația rulează",
+          "disabled": "Recuperare automată dezactivată",
+          "waiting_internet": "Așteaptă internetul",
+          "waiting_retry": "Așteaptă următoarea încercare",
+          "start_requested": "Pornire solicitată",
+          "reboot_requested": "Repornire gazdă solicitată",
+          "unknown": "Starea aplicației neconfirmată",
+          "reboot_limit": "Limita de repornire atinsă; încercările de pornire continuă"
+        }
+      },
+      "starts": {
+        "name": "Încercări de pornire în incidentul curent"
+      },
+      "reboot": {
+        "name": "Reporniri solicitate în incidentul curent"
+      }
+    },
+    "binary_sensor": {
+      "host_internet": {
+        "name": "Internet gazdă"
+      },
+      "supervisor_internet": {
+        "name": "Internet Supervisor"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Verifică starea Cloudflared"
+      },
+      "notify": {
+        "name": "Trimite notificare de test"
+      }
+    },
+    "switch": {
+      "enabled": {
+        "name": "Recuperare automată"
+      },
+      "notifications": {
+        "name": "Notificări de recuperare"
+      }
+    }
+  },
+  "exceptions": {
+    "notification_required": {
+      "message": "Selectează un serviciu de notificare valid în opțiunile integrării."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "system": "Limba serverului",
+        "ro": "Română",
+        "en": "Engleză"
+      }
+    }
+  }
+}

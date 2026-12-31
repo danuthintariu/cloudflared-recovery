@@ -1,0 +1,151 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cloudflared Recovery",
+        "description": "Monitor the Cloudflared application through the local Supervisor API. No domain checks are performed.",
+        "data": {
+          "slug": "Cloudflared application",
+          "interval": "Check interval",
+          "retry": "Start retry interval",
+          "reboot_hours": "Host reboot delay",
+          "enabled": "Automatic recovery",
+          "reboot_enabled": "Allow host reboot",
+          "notifications": "Recovery notifications",
+          "notify_service": "Notification service",
+          "language": "Entity and notification language"
+        },
+        "data_description": {
+          "slug": "Select the installed Cloudflared application to monitor.",
+          "interval": "Minutes between Supervisor status checks. Default: 10 minutes.",
+          "retry": "Minutes a stopped application must remain eligible before a start request; also the minimum time between requests. Default: 30 minutes.",
+          "reboot_hours": "Hours of continuously observed stopped status with internet before a single host reboot may be requested. Default: 24 hours.",
+          "enabled": "Allow automatic start requests when Cloudflared is stopped and the host has internet.",
+          "reboot_enabled": "Permit at most one reboot request per incident after the configured delay. This restarts the entire Home Assistant host.",
+          "notifications": "Send a summary when the incident ends. Manual tests can still be sent with this off.",
+          "notify_service": "Choose an existing notify service that receives recovery summaries and manual tests. Required when notifications are enabled.",
+          "language": "Use the server language or choose English or Romanian explicitly. This changes integration-provided labels and messages, not entity IDs or custom names."
+        }
+      }
+    },
+    "error": {
+      "notification_required": "Select a valid notification service in the integration options.",
+      "invalid_app": "Select an installed Cloudflared application."
+    },
+    "abort": {
+      "cannot_connect": "Supervisor unavailable",
+      "no_apps": "No Cloudflared application found",
+      "already_configured": "Already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cloudflared Recovery",
+        "description": "Monitor the Cloudflared application through the local Supervisor API. No domain checks are performed.",
+        "data": {
+          "interval": "Check interval",
+          "retry": "Start retry interval",
+          "reboot_hours": "Host reboot delay",
+          "enabled": "Automatic recovery",
+          "reboot_enabled": "Allow host reboot",
+          "notifications": "Recovery notifications",
+          "notify_service": "Notification service",
+          "language": "Entity and notification language"
+        },
+        "data_description": {
+          "interval": "Minutes between Supervisor status checks. Default: 10 minutes.",
+          "retry": "Minutes a stopped application must remain eligible before a start request; also the minimum time between requests. Default: 30 minutes.",
+          "reboot_hours": "Hours of continuously observed stopped status with internet before a single host reboot may be requested. Default: 24 hours.",
+          "enabled": "Allow automatic start requests when Cloudflared is stopped and the host has internet.",
+          "reboot_enabled": "Permit at most one reboot request per incident after the configured delay. This restarts the entire Home Assistant host.",
+          "notifications": "Send a summary when the incident ends. Manual tests can still be sent with this off.",
+          "notify_service": "Choose an existing notify service that receives recovery summaries and manual tests. Required when notifications are enabled.",
+          "language": "Use the server language or choose English or Romanian explicitly. This changes integration-provided labels and messages, not entity IDs or custom names."
+        }
+      }
+    },
+    "error": {
+      "notification_required": "Select a valid notification service in the integration options.",
+      "invalid_app": "Select an installed Cloudflared application."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Cloudflared application status",
+        "state": {
+          "startup": "Starting",
+          "started": "Running",
+          "unknown": "Unknown",
+          "error": "Error",
+          "stopping": "Stopping",
+          "stopped": "Stopped"
+        }
+      },
+      "last_check": {
+        "name": "Last status check"
+      },
+      "next_check": {
+        "name": "Estimated next check"
+      },
+      "recovery_status": {
+        "name": "Recovery status",
+        "state": {
+          "healthy": "Application running",
+          "disabled": "Automatic recovery disabled",
+          "waiting_internet": "Waiting for internet",
+          "waiting_retry": "Waiting for next start attempt",
+          "start_requested": "Start requested",
+          "reboot_requested": "Host reboot requested",
+          "unknown": "Application state unconfirmed",
+          "reboot_limit": "Host reboot limit reached; start retries continue"
+        }
+      },
+      "starts": {
+        "name": "Start requests in current incident"
+      },
+      "reboot": {
+        "name": "Host reboot requests in current incident"
+      }
+    },
+    "binary_sensor": {
+      "host_internet": {
+        "name": "Host internet"
+      },
+      "supervisor_internet": {
+        "name": "Supervisor internet"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Check Cloudflared status"
+      },
+      "notify": {
+        "name": "Send test notification"
+      }
+    },
+    "switch": {
+      "enabled": {
+        "name": "Automatic recovery"
+      },
+      "notifications": {
+        "name": "Recovery notifications"
+      }
+    }
+  },
+  "exceptions": {
+    "notification_required": {
+      "message": "Select a valid notification service in the integration options."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "system": "System language",
+        "ro": "Romanian",
+        "en": "English"
+      }
+    }
+  }
+}
