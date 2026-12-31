@@ -4,14 +4,13 @@
 [![License](https://img.shields.io/github/license/danuthintariu/cloudflared-recovery)](LICENSE)
 [![Validation](https://github.com/danuthintariu/cloudflared-recovery/actions/workflows/validate.yml/badge.svg)](https://github.com/danuthintariu/cloudflared-recovery/actions/workflows/validate.yml)
 [![Stars](https://img.shields.io/github/stars/danuthintariu/cloudflared-recovery)](https://github.com/danuthintariu/cloudflared-recovery/stargazers)
+[![Changelog](https://img.shields.io/badge/Changelog-View-007ec6?logo=github&logoColor=white)](CHANGELOG.md)
 
 # Cloudflared Recovery
 
 Cloudflared Recovery improves the reliability of remote access through Cloudflare Tunnel by monitoring the Cloudflared application, checking internet connectivity, and automatically recovering a stopped application.
 
 It includes configurable recovery intervals, host restart protection, diagnostic sensors, and optional recovery notifications, all managed directly through the Home Assistant interface.
-
-[Changelog](CHANGELOG.md)
 
 [![Open in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=danuthintariu&repository=cloudflared-recovery&category=integration)
 
