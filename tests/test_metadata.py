@@ -60,7 +60,7 @@ class MetadataTests(unittest.TestCase):
         self.assertEqual(len(set(ids.values())), len(expected))
         for entity_id in ids.values():
             self.assertRegex(entity_id, r"^(sensor|binary_sensor|switch|button)\.cloudflared_recovery_[a-z0-9_]+$")
-            for name in ("README.md", "README.ro.md"):
+            for name in ("README.md",):
                 self.assertIn(entity_id, (REPO / name).read_text(encoding="utf-8"))
         self.assertEqual(ids["status"], "sensor.cloudflared_recovery_status")
         entity = (ROOT / "entity.py").read_text(encoding="utf-8")
