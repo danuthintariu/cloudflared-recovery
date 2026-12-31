@@ -1,3 +1,10 @@
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.3%2B-41BDF5?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5)](https://hacs.xyz/)
+[![Release](https://img.shields.io/github/v/release/danuthintariu/cloudflared-recovery)](https://github.com/danuthintariu/cloudflared-recovery/releases)
+[![License](https://img.shields.io/github/license/danuthintariu/cloudflared-recovery)](LICENSE)
+[![Validation](https://github.com/danuthintariu/cloudflared-recovery/actions/workflows/validate.yml/badge.svg)](https://github.com/danuthintariu/cloudflared-recovery/actions/workflows/validate.yml)
+[![Stars](https://img.shields.io/github/stars/danuthintariu/cloudflared-recovery)](https://github.com/danuthintariu/cloudflared-recovery/stargazers)
+
 # Cloudflared Recovery
 
 Cloudflared Recovery improves the reliability of remote access through Cloudflare Tunnel by monitoring the Cloudflared application, checking internet connectivity, and automatically recovering a stopped application.
@@ -63,7 +70,3 @@ These English IDs are the suggested defaults for new installations. Existing ent
 5. On recovery, an optional notification reports the duration and number of requests.
 
 The host reboot restarts the **entire Home Assistant host**. Disable automatic recovery for intentional maintenance. A running app does not prove that the tunnel or public hostname is reachable.
-
-## License
-
-[MIT](LICENSE)
