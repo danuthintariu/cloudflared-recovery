@@ -1,6 +1,8 @@
 # Cloudflared Recovery
 
-Monitor and recover a stopped Cloudflared app through Home Assistant Supervisor, without checking your public domain.
+Cloudflared Recovery improves the reliability of remote access through Cloudflare Tunnel by monitoring the Cloudflared application, checking internet connectivity, and automatically recovering a stopped application.
+
+It includes configurable recovery intervals, host restart protection, diagnostic sensors, and optional recovery notifications, all managed directly through the Home Assistant interface.
 
 [Changelog](CHANGELOG.md)
 
